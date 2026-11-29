@@ -1,30 +1,27 @@
-const form = document.getElementById('todo-form');
-const input = document.getElementById('todo-input');
-const list = document.getElementById('todo-list');
-let todos = JSON.parse(localStorage.getItem('todos')) || [];
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
 
-function save() { localStorage.setItem('todos', JSON.stringify(todos)); }
-
-function render() {
-  list.innerHTML = '';
-  todos.forEach((t, i) => {
-    const li = document.createElement('li');
-    if (t.done) li.classList.add('done');
-    li.innerHTML = `<span>${t.text.replace(/</g, '&lt;')}</span>`;
-    li.addEventListener('click', () => { t.done = !t.done; save(); render(); });
-    const del = document.createElement('button');
-    del.textContent = 'Delete';
-    del.addEventListener('click', e => { e.stopPropagation(); todos.splice(i, 1); save(); render(); });
-    li.appendChild(del);
-    list.appendChild(li);
-  });
-}
-
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  todos.push({ text: input.value.trim(), done: false });
-  input.value = '';
-  save(); render();
+// Dark mode toggle (remembers choice)
+const root = document.documentElement;
+const toggle = document.getElementById('theme-toggle');
+let saved = null;
+try { saved = localStorage.getItem('theme'); } catch (e) {}
+if (saved) root.dataset.theme = saved;
+toggle.textContent = root.dataset.theme === 'dark' ? '☀️' : '🌙';
+toggle.addEventListener('click', () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next;
+  toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  try { localStorage.setItem('theme', next); } catch (e) {}
 });
 
-render();
+// Fade-in sections on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Add your LinkedIn profile URL here:
+const LINKEDIN_URL = '';
+const li = document.getElementById('linkedin');
+if (LINKEDIN_URL) li.href = LINKEDIN_URL; else li.style.display = 'none';
