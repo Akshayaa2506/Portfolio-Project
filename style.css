@@ -1,0 +1,17 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f4f1fb; color: #2b2540; line-height: 1.5; }
+header { text-align: center; padding: 3rem 1rem; background: #6c4ed9; color: #fff; }
+header p { margin: .5rem 0 1rem; }
+header a { color: #fff; border: 1px solid #fff; padding: .4rem 1rem; border-radius: 999px; text-decoration: none; }
+main { max-width: 600px; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
+.card { background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.card h2 { margin-bottom: 1rem; }
+ul { list-style: none; }
+li { padding: .4rem 0; }
+form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+input { flex: 1; padding: .6rem; border: 1px solid #ccc; border-radius: 8px; }
+button { background: #6c4ed9; color: #fff; border: 0; padding: .6rem 1rem; border-radius: 8px; cursor: pointer; }
+#todo-list li { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; cursor: pointer; }
+#todo-list li.done span { text-decoration: line-through; color: #999; }
+#todo-list li button { background: #e5484d; padding: .2rem .6rem; }
+footer { text-align: center; padding: 2rem; color: #777; }
