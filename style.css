@@ -39,3 +39,8 @@ footer { text-align:center; padding:2rem; color:var(--muted); }
 .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s, transform .6s; }
 .reveal.show { opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+
+.sub-head { margin: 1.8rem 0 .8rem; font-size: 1.2rem; }
+.card-links { display: flex; gap: .6rem; margin: .8rem 0 0; }
+.card-links a { text-decoration: none; font-size: .9rem; font-weight: 600; padding: .25rem .9rem; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
+.card-links a:first-child { background: var(--accent); color: #fff; }
